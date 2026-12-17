@@ -9,8 +9,11 @@ def app():
             다음 질문에 대해 친절하게 답변해줘:
             {question}
         """
+        # Dictionary
         answer = ask_llm(prompt, "gemini")
-        print(f"답변: {answer}")
+        
+        print(f"모델: {answer['model']}")
+        print(f"답변: {answer['answer']}")
 
 if __name__ == "__main__":
     app()
