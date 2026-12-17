@@ -3,7 +3,6 @@ from src.api.db_api import *
 def create_chat(user_id, question, answer, model):
     ""
     record = {
-        "id": get_date_key(),
         "user_id": user_id,
         "question": question,
         "answer": answer,
