@@ -4,13 +4,13 @@ import src.db.aichat as aichat
 
 def app():
 
-    user_id = "james"
+    user_id = "jmlee"
 
     while True:
         question = input("Input: ")
         # 히스토리 데이터 조회 
         # user_id 히스토리만 가지고 온다
-        history = aichat.list_chat(10)
+        history = aichat.list_chat(user_id, 10)
 
         prompt = f""" 
             너는 한국말을 잘하는 도우미야
