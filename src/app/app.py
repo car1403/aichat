@@ -5,7 +5,7 @@ import src.db.aichat as aichat
 
 app = FastAPI(title="AI Chat", description="AI Chat 입니다.")
 
-@app.get("/health", tags=["서버 상태"])
+@app.get("/health", tags=["AI 채팅"])
 def health():
     return {"status":"ok"}
 
