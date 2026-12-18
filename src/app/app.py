@@ -4,7 +4,7 @@ import src.db.aichat as aichat
 
 def app():
 
-    user_id = "jmlee"
+    user_id = "kim"
 
     while True:
         question = input("Input: ")
