@@ -23,11 +23,15 @@ def board_create(board_model: BoardModel):
 
 @app.delete("board/delete/{board_id}")
 def board_delete(board_id: str):
-    ""
+    result = board.delete_board(board_id)
+    return result
 
 @app.put("board/modify/{board_id}")
-def board_modify(board_id: str, board_mode: BoardModel):
-    ""
+def board_modify(board_id: str, board_model: BoardModel):
+    result = board.update_board(board_id, 
+                                board_model.title, 
+                                board_model.content)
+    return result
 
 
 
