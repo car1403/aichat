@@ -24,3 +24,7 @@ app.include_router(
 @app.get("/health")
 def health():
     return {"status": "OK"}
+
+@app.get("/")
+def main():
+    return {"status": "Loading Main Page ....."}
