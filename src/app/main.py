@@ -1,6 +1,6 @@
 from fastapi import FastAPI
-import aichat_app as aichat
-import board_app as board
+import src.app.aichat_app as aichat
+import src.app.board_app as board
 
 app = FastAPI(title="Total API Server")
 
