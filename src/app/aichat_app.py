@@ -3,10 +3,10 @@ from src.api.llm_api import ask_llm
 from src.model.AiChatModel import AiChatModel
 import src.db.aichat as aichat
 
-app = FastAPI(title="AI Chat", description="AI Chat 입니다.")
+app = FastAPI()
 
 
-@app.post("/chat", tags=["AI 채팅"])
+@app.post("/")
 def chat(chat_model: AiChatModel):
     """  사용자는 사용자 ID와 질문을 입력 한다.  """
 

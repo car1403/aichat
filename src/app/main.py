@@ -4,8 +4,16 @@ import src.app.board_app as board
 
 app = FastAPI(title="Total API Server")
 
-app.mount("/boards", board.app)
-app.mount("/aichat", aichat.app)
+app.include_router(
+    aichat.app.router,
+    prefix="/aichat",
+    tags=["Ai Chat"]
+)
+app.include_router(
+    board.app.router,
+    prefix="/board",
+    tags=["Board API"]
+)
 
 @app.get("/health")
 def health():
