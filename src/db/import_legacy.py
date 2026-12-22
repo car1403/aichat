@@ -1,36 +1,27 @@
-"""Copy legacy Supabase board and item rows into new local JSON files."""
-
-from postgrest.exceptions import APIError
-
+"""Copy local board and item data to Supabase without overwriting existing IDs."""
+import json
+from datetime import datetime, timezone
+from pathlib import Path
 from src.api.db_api import get_client
-from src.db import board, item
-
-
-def load_rows(client, table):
-    rows = []
-    while True:
-        start = len(rows)
-        page = client.table(table).select("*").order("id").range(start, start + 499).execute().data
-        if not page:
-            return rows
-        rows.extend(page)
-
 
 def main():
     client = get_client()
-    for store in (board.store, item.store):
-        try:
-            rows = load_rows(client, store.name)
-        except APIError as exc:
-            if exc.code in {"42P01", "PGRST205"}:
-                print(f"{store.name}: no legacy table")
-                continue
-            raise SystemExit(f"{store.name}: legacy query failed ({exc.code})") from None
-        if store.initialize(rows):
-            print(f"{store.name}: imported {len(rows)} rows")
-        else:
-            print(f"{store.name}: local file already exists")
-
+    root = Path(__file__).resolve().parents[2]
+    for name in ("board", "item"):
+        path = root / "data" / f"{name}.json"
+        if not path.exists():
+            continue
+        records = json.loads(path.read_text(encoding="utf-8"))
+        rows = [dict(row) for row in records.values()]
+        for row in rows:
+            row.setdefault("created_at", datetime.now(timezone.utc).isoformat())
+        if rows:
+            client.table(name).upsert(rows, on_conflict="id", ignore_duplicates=True).execute()
+        for row in rows:
+            stored = client.table(name).select("*").eq("id", row["id"]).single().execute().data
+            if any(stored.get(key) != value for key, value in row.items() if key != "created_at"):
+                raise RuntimeError(f"{name}: existing record differs, ID {row['id']}")
+        print(f"{name}: verified {len(rows)} rows")
 
 if __name__ == "__main__":
     main()

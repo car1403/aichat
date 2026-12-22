@@ -1,9 +1,9 @@
 from fastapi import HTTPException
 
 from src.api.db_api import execute_query, require_record
-from src.db.json_store import JsonStore
+from src.db.board import SupabaseStore
 
-store = JsonStore("item")
+store = SupabaseStore("item")
 
 PRODUCT_FIELDS = "id,name,description,category,price,image_url,created_at"
 MANAGED_PRODUCT_FIELDS = PRODUCT_FIELDS + ",is_active"

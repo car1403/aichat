@@ -45,6 +45,10 @@ create table if not exists public.product_variant (
 );
 
 alter table public.product enable row level security;
+alter table public.board enable row level security;
+alter table public.item enable row level security;
+revoke all on table public.board, public.item from public, anon, authenticated;
+grant select, insert, update, delete on table public.board, public.item to service_role;
 alter table public.product_variant enable row level security;
 revoke all on table public.product, public.product_variant from public, anon, authenticated;
 grant select, insert, update on table public.product, public.product_variant to service_role;
