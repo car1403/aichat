@@ -6,6 +6,7 @@ __pycache__/
 .env.*
 !.env.example
 outputs/
+/data/
 /PLAN.md
 .DS_Store
 Thumbs.db

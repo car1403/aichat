@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9ff">
+  <title>AI Chat</title>
+  <link rel="stylesheet" href="/ui/assets/style.css">
+  <script type="module" src="/ui/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="AI Chat 홈"><span class="brand-mark" aria-hidden="true"></span>AI Chat</a>
+      <nav aria-label="주 메뉴">
+        <a href="/ui/chat">AI 채팅</a>
+        <a href="/ui/board">게시판</a>
+        <a href="/ui/items">상품</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1"></main>
+  <footer class="site-footer"><div class="shell"><a class="brand" href="/">AI Chat</a></div></footer>
+
+  <template id="home-template">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">AI에게 질문해<br>보세요<span>.</span></h1>
+        <p>궁금한 것을 질문하고, 받은 답변을 바탕으로 대화를 이어가세요.</p>
+        <a class="button button-primary" href="/ui/chat">채팅 시작 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-visual" aria-label="AI 채팅 대화 예시">
+        <div class="visual-glow"></div>
+        <div class="preview">
+          <div class="preview-header"><span class="preview-icon" aria-hidden="true">✦</span><strong>AI 채팅</strong></div>
+          <p class="preview-question">복잡한 생각을 어떻게 정리할까요?</p>
+          <p class="preview-answer">떠오르는 생각을 먼저 적어 보세요. 서로 관련된 것끼리 묶으면 다음 할 일이 보일 거예요.</p>
+          <div class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+    <section class="services" aria-labelledby="services-title">
+      <h2 id="services-title">서비스 메뉴</h2>
+      <div class="service-grid">
+        <a class="service-card chat-card" href="/ui/chat">
+          <span class="card-art art-chat" aria-hidden="true">✦</span>
+          <div><h3>AI 채팅</h3><p>질문하고 대화를 이어가세요.</p></div><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="service-card board-card" href="/ui/board">
+          <span class="card-art art-board" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div><h3>게시판</h3><p>글을 읽고 새 글을 남기세요.</p></div><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="service-card item-card" href="/ui/items">
+          <span class="card-art art-item" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <div><h3>상품</h3><p>등록된 상품을 확인하고 관리하세요.</p></div><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </template>
+</body>
+</html>

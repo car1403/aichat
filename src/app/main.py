@@ -2,8 +2,11 @@ from fastapi import FastAPI
 import src.app.aichat_app as aichat
 import src.app.board_app as board
 import src.app.item_app as item
+from src.app import web_app
 
 app = FastAPI(title="Total API Server")
+app.mount("/ui/assets", web_app.assets, name="web-assets")
+app.include_router(web_app.router)
 
 app.include_router(
     aichat.app.router,
@@ -24,7 +27,3 @@ app.include_router(
 @app.get("/health")
 def health():
     return {"status": "OK"}
-
-@app.get("/")
-def main():
-    return {"status": "Loading Main Page ....."}
