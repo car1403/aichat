@@ -48,6 +48,16 @@ def verify_user(credentials: HTTPAuthorizationCredentials):
     return str(result.user.id)
 
 
+def require_shop_admin(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+):
+    if credentials is None:
+        raise unauthorized()
+    admin_ids = set(os.getenv("SHOP_ADMIN_USER_IDS", "").replace(",", " ").split())
+    if not admin_ids or verify_user(credentials) not in admin_ids:
+        raise HTTPException(403, "쇼핑몰 관리자 권한이 필요합니다.")
+
+
 def get_chat_session(
     request: Request,
     response: Response,

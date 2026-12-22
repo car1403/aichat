@@ -59,6 +59,82 @@ class ApiTests(TestCase):
         for path in ("/ui/assets/style.css", "/ui/assets/app.js"):
             self.assertEqual(self.http.get(path).status_code, 200)
 
+    def test_catalog_list_filters_active_products(self):
+        query = self.database.table.return_value.select.return_value
+        category = query.eq.return_value
+        sort = category.eq.return_value.order
+        page = sort.return_value.order.return_value.range
+        page.return_value.execute.return_value = SimpleNamespace(data=[])
+
+        reply = self.http.get("/item/catalog?category=outerwear&sort=price_asc&offset=4&limit=2")
+        self.assertEqual(reply.json(), [])
+        query.eq.assert_called_once_with("is_active", True)
+        category.eq.assert_called_once_with("category", "outerwear")
+        sort.assert_called_once_with("price", desc=False)
+        page.assert_called_once_with(4, 5)
+        self.assertEqual(self.http.get("/item/catalog?limit=0").status_code, 422)
+
+    def test_catalog_detail_only_reports_purchase_availability(self):
+        product_id = "6da7cc52-62e0-4876-9b4a-3ddae6ffb3be"
+        query = self.database.table.return_value.select.return_value
+        result = query.eq.return_value.eq.return_value.limit.return_value.execute
+        result.return_value = SimpleNamespace(data=[{
+            "id": product_id, "name": "Coat", "description": "", "category": "outerwear",
+            "price": 89000, "image_url": None, "created_at": None,
+            "variants": [
+                {"id": "3160ebe4-c1e4-4264-9bd7-2d4162f3262e", "color": "black", "size": "M", "stock": 0},
+                {"id": "a53a743e-cf3d-4f90-9f5b-20dce844d560", "color": "black", "size": "L", "stock": 3},
+            ],
+        }])
+
+        reply = self.http.get(f"/item/catalog/{product_id}")
+        self.assertEqual(reply.status_code, 200)
+        options = reply.json()["variants"]
+        self.assertEqual([option["in_stock"] for option in options], [False, True])
+        self.assertNotIn("stock", options[0])
+        query.eq.return_value.eq.assert_called_once_with("is_active", True)
+        result.return_value = SimpleNamespace(data=[])
+        self.assertEqual(self.http.get(f"/item/catalog/{product_id}").status_code, 404)
+
+    def test_catalog_management_requires_allowed_admin(self):
+        products = "/item/catalog/admin/products"
+        data = {"name": "Coat", "category": "outerwear", "price": 89000}
+        user_id = self.database.auth.get_user.return_value.user.id
+        self.assertEqual(self.http.post(products, json=data).status_code, 401)
+        with patch.dict("os.environ", SHOP_ADMIN_USER_IDS="different-user"):
+            self.assertEqual(self.http.post(products, json=data, headers=self.auth).status_code, 403)
+        self.database.table.assert_not_called()
+
+        table = self.database.table.return_value
+        product_id = "6da7cc52-62e0-4876-9b4a-3ddae6ffb3be"
+        table.insert.return_value.execute.return_value = SimpleNamespace(data=[{
+            **data, "id": product_id, "created_at": None, "is_active": False,
+        }])
+        with patch.dict("os.environ", SHOP_ADMIN_USER_IDS=user_id):
+            reply = self.http.post(products, json=data, headers=self.auth)
+        self.assertEqual(reply.status_code, 201)
+        self.assertFalse(reply.json()["is_active"])
+
+    def test_catalog_variant_write_is_scoped_and_validated(self):
+        product_id = "6da7cc52-62e0-4876-9b4a-3ddae6ffb3be"
+        variant_id = "3160ebe4-c1e4-4264-9bd7-2d4162f3262e"
+        path = f"/item/catalog/admin/products/{product_id}/variants/{variant_id}"
+        user_id = self.database.auth.get_user.return_value.user.id
+        table = self.database.table.return_value
+        query = table.update.return_value
+        record = {"sku": "COAT-M", "color": "black", "size": "M", "stock": 7}
+        query.eq.return_value.eq.return_value.execute.return_value = SimpleNamespace(
+            data=[{**record, "id": variant_id}],
+        )
+        with patch.dict("os.environ", SHOP_ADMIN_USER_IDS=user_id):
+            invalid = self.http.put(path, json={**record, "stock": -1}, headers=self.auth)
+            self.assertEqual(invalid.status_code, 422)
+            table.update.assert_not_called()
+            reply = self.http.put(path, json=record, headers=self.auth)
+        self.assertEqual(reply.status_code, 200)
+        query.eq.assert_called_once_with("product_id", product_id)
+        query.eq.return_value.eq.assert_called_once_with("id", variant_id)
+
     @patch("src.app.aichat_app.ask_llm", return_value={"answer": "Hello", "model": "test-model"})
     def test_guest_chat_history_stays_with_its_browser(self, ask_llm):
         table = self.database.table.return_value

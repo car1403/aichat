@@ -40,6 +40,12 @@ API에서 채팅을 사용할 때는 요청 본문에 `question`을 보내고, �
 
 macOS와 Linux에서는 `.venv/bin/python`을 사용합니다. 배포할 때는 `data/` 경로에 쓰기 권한과 영속 저장 공간을 제공하세요.
 
+## 의류 상품 카탈로그 API
+
+[스키마](sql/schema.sql)를 적용한 Supabase에서 `/item/catalog`로 공개 상품을 조회합니다. 카테고리(`category`), 정렬(`sort=newest|price_asc|price_desc`), 범위(`offset`, `limit`)를 지정할 수 있습니다.
+
+관리 API는 `/item/catalog/admin/products`에서 시작합니다. `.env`에 `SUPABASE_PUBLISHABLE_KEY`와 `SHOP_ADMIN_USER_IDS`를 설정하고, Swagger의 **Authorize**에 설정된 관리자 계정의 Supabase access token을 입력합니다. 신규 상품은 비공개로 생성되며 옵션 등록 후 게시할 수 있습니다.
+
 ## 로컬 회귀 테스트
 
 ```powershell
