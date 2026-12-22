@@ -16,5 +16,8 @@ assets = StaticFiles(directory=WEB_DIR / "assets")
 def page():
     return FileResponse(
         WEB_DIR / "index.html",
-        headers={"Content-Security-Policy": "default-src 'self'; base-uri 'none'; frame-ancestors 'none'"},
+        headers={
+            "Content-Security-Policy": "default-src 'self'; img-src 'self' https:; base-uri 'none'; frame-ancestors 'none'",
+            "Referrer-Policy": "no-referrer",
+        },
     )

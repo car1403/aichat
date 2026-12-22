@@ -25,3 +25,9 @@
    관리자 권한이 연결된 뒤 기존 등록·수정 UI를 의류 상품과 옵션·재고 관리에 맞게 확장합니다. 데스크톱과 모바일에서 목록·상세·품절, 키보드 탐색, 게시판·채팅 링크를 확인합니다.
 
 장바구니·주문·결제 화면은 백엔드 계약이 확정된 뒤 이 문서에서 후속 범위를 정합니다.
+
+## 이번 작업
+
+기존 화면 파일을 사용해 쇼핑몰 홈, 상품 탐색, 상품 상세와 옵션 선택을 구현합니다. 카탈로그 서버가 응답하지 않으면 화면에서 미리보기임을 알리고 예시 상품으로 탐색을 지원합니다. 기존 파일 상품 관리는 `/ui/items?view=legacy`로 접근할 수 있게 합니다. 관리자 화면은 실제 Supabase 관리자 권한 검증 이후에 진행합니다.
+
+미리보기에는 [아우터 착장](https://unsplash.com/photos/woman-in-beige-coat-and-striped-hat-against-green-wall-XOM5nV2N72M), [트렌치코트](https://unsplash.com/photos/woman-wearing-beige-trench-coat-elpyvmsve58), [티셔츠](https://unsplash.com/photos/a-white-t-shirt-hanging-on-a-white-wall-fiA7sq2PdnQ), [데님](https://unsplash.com/photos/a-close-up-of-a-pair-of-jeans-IqEUAAa3q_w), [니트](https://unsplash.com/photos/stack-of-folded-cozy-sweaters-in-neutral-colors-05O5v_aBkO0) 사진을 사용합니다.
